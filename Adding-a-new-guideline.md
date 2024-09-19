@@ -39,6 +39,9 @@ The rule MUST have the following structure:
 
     If a propagation cell is left empty, it is considered as a `must not`.
 
-[^1]: the requirement levels consist of the RFC 2119-defined keywords `must`, `must not`, `optional`, `recommended`, `not recommended` along with `<Not mentioned>`, added for completeness.
-[^2]: the actual "condition" string, not a variable depending on the guideline.
+
+[^1]: the requirement levels consist of the RFC 2119-defined keywords `must`, `must not`, `optional`, `recommended`, `not recommended` along with `<Not mentioned>`, added for completeness. 
+
+[^2]: the actual "condition" string, not a variable depending on the guideline. 
+
 [^3]: N-th being the number of the column a given set of conditions is referring to, starting the count from zero. See the [Cipher Suites](https://github.com/stfbk/tls-compliance-dataset/blob/master/markdown/Cipher%20Suites.md) file for an example.
