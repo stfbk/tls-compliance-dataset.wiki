@@ -16,17 +16,25 @@ The conditions that can be currently verified are:
   
 - "CERTIFICATESIGNATURE `X`"/"CERTSIG `X`" - can be used to check whether the certificate signature algorithm `X` is enabled or not. For a list of all the possible values, please refer to the "Certificate Signature.md" file. Example: "CERTSIG rsa";
 
+- "CHECK_AIA `X`" - checks if the "*Authority Information Access*" (AIA) extension's access method is `X`;
+
 - "CHECK_AKI" - checks if the Authority Key Identifier is compliant with the requirement *"Same as subject key identifier in issuing CA certificate; Prohibited: Issuer DN, Serial Number tuple"* found in the NIST guidelines;
 
+- "CHECK_CRL_DISTRIBUTION_POINTS `X`" - checks if the "*CRL Distribution Points*" extension contains at least one entry in the field `X`;
+
 - "CHECK_DN" - checks if the Distinguished Name of the certificate is compliant with the requirement *"A single value should be encoded in each Relative Distinguished Name (RDN) (the single values that compose the DN). All attributes that are of DirectoryString type should be encoded as a PrintableString."*. Example: "CHECK_DN Issuer Distinguished Name - der" or "CHECK_DN Subject Distinguished Name - der";
+
+- "CHECK_KEYUSAGE `X`" - checks if the "*KeyUsage*" extension in the Certificate has value `X`;
 
 - "CHECK_KEY_TYPE `X`" - checks if the key type defined in a certificate is compliant with the requirement *"The key type should be consistent with the signature algorithm"*. Example: "CHECK_KEY_TYPE rsa";
 
 - "CHECK_SAME_KEYUSAGE" - checks if the "*KeyUsage*" extension's values are consistent with the "*extendedKeyUsage*"' extension's values.
 
+- "CHECK_SAN `X`" - checks if the "*Subject Alternative Name*" (SAN) extension's value has type `X`;
+
 - "CIPHER `X`" - same as *CertificateSignature* but for the cipher suites;
 
-- "DISABLE_IF `X`" -  always returns `True`. If the result of the conditions evaluation is `X`, the element is disabled. Example: "CHECK_AKI AND DISABLE_IF False";
+- "DISABLE_IF `X`" - always returns `True`. If the result of the conditions evaluation is `X`, the element is disabled. Example: "CHECK_AKI AND DISABLE_IF False";
 
 - "EXTENSION" - same as *CertificateSignature* but for the TLS extensions;
 
@@ -66,6 +74,9 @@ The conditions that can be currently verified are:
 	
 > [!IMPORTANT]
 > If the target element is contained inside a dictionary, the syntax \[field][subfield] can be used together with the `in`, `not in` operators. Example: VALUE Certificate * in \[Issuer Distinguished Name][CN];
+
+> [!TIP]
+> TLSAssistant does not support the use of the `VALUE` condition for the CertificateExtensions sheet, a new condition for each element should be defined instead.
 	
 - "VERIFY_SCSV" - checks if the server offers the `fallback_SCSV` cipher suite;
 
