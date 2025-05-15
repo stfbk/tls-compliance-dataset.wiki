@@ -27,7 +27,6 @@ Adding a new table to the dataset requires the creation of a new `.md` file with
         The 0-th column MUST contain the requirement level to be propagated.
 
         If a propagation cell is left empty, it is considered as a `must not`.
-    3. (optional) if the file you added is not present in the dictionary, and you want the controls to be automated, you also need to add the entry to the `configs/compliance/sheet mapping.json` file in [TLSAssistant](https://github.com/stfbk/tlsassistant).
 
 - if a table has more than one column that should be used as "name" (e.g., see `/markdown/Key lenghts.md`) or the column with the name is not the first one, the first column's index and the column count have to be defined within the `different_names_pos` dictionary in the [./utils/configs.py](https://github.com/stfbk/tls-compliance-dataset/blob/master/utils/configs.py) file. The rule MUST have the following structure:
     ```
