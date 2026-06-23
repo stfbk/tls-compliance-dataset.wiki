@@ -20,6 +20,8 @@ The conditions that can be currently verified are:
 
 - "CHECK_AKI" - checks if the Authority Key Identifier is compliant with the requirement *"Same as subject key identifier in issuing CA certificate; Prohibited: Issuer DN, Serial Number tuple"* found in the NIST guidelines;
 
+- "CHECK_NO_BRAINPOOL" - checks that the current element is enabled only if no brainpool curve is available. If any brainpool curve is enabled the entry becomes a NOT RECOMMENDED and a note is added.
+
 - "CHECK_CRL_DISTRIBUTION_POINTS `X`" - checks if the "*CRL Distribution Points*" extension contains at least one entry in the field `X`;
 
 - "CHECK_DN" - checks if the Distinguished Name of the certificate is compliant with the requirement *"A single value should be encoded in each Relative Distinguished Name (RDN) (the single values that compose the DN). All attributes that are of DirectoryString type should be encoded as a PrintableString."*. Example: "CHECK_DN Issuer Distinguished Name - der" or "CHECK_DN Subject Distinguished Name - der";
@@ -53,6 +55,8 @@ The conditions that can be currently verified are:
 - "NOTE_FALSE" - same as *NOTE_ALWAYS* but only if the result of the conditions evaluation is `False`;
 
 - "NOTE_TRUE" - same as *NOTE_ALWAYS* but only if the result of the conditions evaluation is `True`;
+
+- "PRIORITY `X`" - it always returns `True`. Used to set the ordering (higher better) of elements. When generating configurations with TLSAssistant this order is used. Example: "PRIORITY 1";
 
 - "PROTOCOLS `X`" - checks if the given protocol version is enabled. Example: "PROTOCOLS TLS 1.2",
 
