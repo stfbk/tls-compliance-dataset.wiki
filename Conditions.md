@@ -36,6 +36,8 @@ The conditions that can be currently verified are:
 
 - "CIPHER `X`" - same as *CertificateSignature* but for the cipher suites;
 
+- "DAYS `operator X`" - checks if the certificate is valid for a given range of days Example: "DAYS = 90";
+
 - "DISABLE_IF `X`" - always returns `True`. If the result of the conditions evaluation is `X`, the element is disabled. Example: "CHECK_AKI AND DISABLE_IF False";
 
 - "EXTENSION" - same as *CertificateSignature* but for the TLS extensions;
